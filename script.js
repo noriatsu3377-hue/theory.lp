@@ -1,0 +1,4 @@
+const yearEl=document.getElementById('year');if(yearEl)yearEl.textContent=new Date().getFullYear();
+const menuToggle=document.getElementById('menuToggle');const nav=document.getElementById('nav');if(menuToggle&&nav){menuToggle.addEventListener('click',()=>{nav.style.display=nav.style.display==='flex'?'none':'flex';});}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id&&id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});}}});});
+const lineLinks=[document.getElementById('lineLink'),document.getElementById('lineLinkCta')].filter(Boolean);lineLinks.forEach(el=>{el.addEventListener('click',e=>{if(el.getAttribute('href')==='#'){e.preventDefault();alert('LINE公式URLを設定してください。')}})});
